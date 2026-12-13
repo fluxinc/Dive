@@ -15,6 +15,7 @@ import Tooltip from "../../components/Tooltip"
 import PopupConfirm from "../../components/PopupConfirm"
 import Dropdown from "../../components/DropDown"
 import { platform } from "../../platform"
+import { isAdmin } from "../../helper/auth"
 
 interface ToolsCache {
   [key: string]: {
@@ -43,6 +44,11 @@ const Tools = () => {
   const [showMcpEditJsonPopup, setShowMcpEditJsonPopup] = useState(false)
   const [currentMcp, setCurrentMcp] = useState<string>("")
   const abortControllerRef = useRef<AbortController | null>(null)
+
+  // Don't render if not admin
+  if (!isAdmin()) {
+    return null
+  }
 
   useEffect(() => {
     const cachedTools = localStorage.getItem("toolsCache")

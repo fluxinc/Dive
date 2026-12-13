@@ -87,6 +87,27 @@ export const isAdmin = (): boolean => {
 }
 
 /**
+ * Check if user can manage documents (admin or document_manager)
+ */
+export const canManageDocuments = (): boolean => {
+  const user = getAuthUser()
+  return user?.account_type === "admin" || user?.account_type === "document_manager"
+}
+
+/**
+ * Custom error class to include HTTP status code
+ */
+export class AuthError extends Error {
+  status: number
+
+  constructor(message: string, status: number) {
+    super(message)
+    this.name = "AuthError"
+    this.status = status
+  }
+}
+
+/**
  * Login with email and password
  */
 export const login = async (email: string, password: string): Promise<LoginResponse> => {
@@ -100,7 +121,7 @@ export const login = async (email: string, password: string): Promise<LoginRespo
 
   if (!response.ok) {
     const error = await response.json()
-    throw new Error(error.detail || "Login failed")
+    throw new AuthError(error.detail || "Login failed", response.status)
   }
 
   const data: LoginResponse = await response.json()
@@ -138,11 +159,20 @@ export const logout = async (): Promise<void> => {
  * Change password
  */
 export const changePassword = async (
-  currentPassword: string,
+  currentPassword: string | null,
   newPassword: string
 ): Promise<void> => {
   const token = getAuthToken()
-  if (!token) throw new Error("Not authenticated")
+  if (!token) throw new AuthError("Not authenticated", 401)
+
+  const body: { current_password?: string | null; new_password: string } = {
+    new_password: newPassword,
+  }
+
+  // Only include current_password if it's provided (not empty string or null)
+  if (currentPassword && currentPassword.trim()) {
+    body.current_password = currentPassword
+  }
 
   const response = await fetch(`${API_BASE_URL}/api/auth/change-password`, {
     method: "POST",
@@ -150,15 +180,12 @@ export const changePassword = async (
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
     },
-    body: JSON.stringify({
-      current_password: currentPassword,
-      new_password: newPassword,
-    }),
+    body: JSON.stringify(body),
   })
 
   if (!response.ok) {
     const error = await response.json()
-    throw new Error(error.detail || "Password change failed")
+    throw new AuthError(error.detail || "Password change failed", response.status)
   }
 
   // After password change, all sessions are invalidated
@@ -254,7 +281,7 @@ export const firstUserSignup = async (
 
   if (!response.ok) {
     const error = await response.json()
-    throw new Error(error.detail || "Signup failed")
+    throw new AuthError(error.detail || "Signup failed", response.status)
   }
 
   const data: LoginResponse = await response.json()

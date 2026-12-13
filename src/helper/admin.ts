@@ -16,10 +16,20 @@ export interface UserCreateRequest {
   roles: string[]
 }
 
-export interface UserCreateResponse {
-  user: User
-  temporary_password: string
+export interface InvitationResult {
+  email: string
+  success: boolean
+  user_id: string | null
+  temporary_password: string | null
   email_sent: boolean
+  error_message: string | null
+}
+
+export interface BulkInvitationResponse {
+  total: number
+  successful: number
+  failed: number
+  results: InvitationResult[]
 }
 
 export interface UserUpdateRequest {
@@ -51,18 +61,18 @@ export const listUsers = async (): Promise<User[]> => {
   return response.json()
 }
 
-export const createUser = async (request: UserCreateRequest): Promise<UserCreateResponse> => {
-  const response = await authenticatedFetch(`${API_BASE_URL}/api/users`, {
+export const createUsers = async (requests: UserCreateRequest[]): Promise<BulkInvitationResponse> => {
+  const response = await authenticatedFetch(`${API_BASE_URL}/api/users/bulk`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(request),
+    body: JSON.stringify({ invitations: requests }),
   })
 
   if (!response.ok) {
     const error = await response.json()
-    throw new Error(error.detail || "Failed to create user")
+    throw new Error(error.detail || "Failed to create users")
   }
 
   return response.json()

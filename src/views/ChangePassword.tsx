@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { useNavigate, useLocation } from "react-router-dom"
+import { useNavigate } from "react-router-dom"
 import { changePassword } from "../helper/auth"
 import "./ChangePassword.css"
 
@@ -10,9 +10,6 @@ export default function ChangePassword() {
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
-  const location = useLocation()
-
-  const isFirstLogin = location.state?.firstLogin === true
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -43,7 +40,8 @@ export default function ChangePassword() {
         state: { message: "Password changed successfully. Please log in with your new password." },
       })
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Password change failed")
+      console.error("Password change error:", err)
+      setError("There was an error changing your password. Please try again.")
     } finally {
       setLoading(false)
     }
@@ -53,11 +51,6 @@ export default function ChangePassword() {
     <div className="change-password-container">
       <div className="change-password-card">
         <h1>Change Password</h1>
-        {isFirstLogin && (
-          <p className="change-password-notice">
-            You are using a temporary password. Please change it to continue.
-          </p>
-        )}
 
         {error && (
           <div className="change-password-error">
@@ -117,16 +110,14 @@ export default function ChangePassword() {
             {loading ? "Changing Password..." : "Change Password"}
           </button>
 
-          {!isFirstLogin && (
-            <button
-              type="button"
-              className="cancel-button"
-              onClick={() => navigate("/")}
-              disabled={loading}
-            >
-              Cancel
-            </button>
-          )}
+          <button
+            type="button"
+            className="cancel-button"
+            onClick={() => navigate("/")}
+            disabled={loading}
+          >
+            Cancel
+          </button>
         </form>
       </div>
     </div>

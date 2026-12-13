@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { login } from "../helper/auth"
+import { login, AuthError } from "../helper/auth"
 import "./Login.css"
 
 export default function Login() {
@@ -26,14 +26,25 @@ export default function Login() {
         // Redirect to first user setup
         navigate("/first-user-setup")
       } else if (response.requires_password_change) {
-        // Redirect to password change
-        navigate("/change-password", { state: { firstLogin: true } })
+        // Redirect to set password (for temporary passwords)
+        navigate("/set-password")
       } else {
         // Redirect to home
         navigate("/")
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Login failed")
+      console.error("Login error:", err)
+
+      // Check if it's an AuthError with status code
+      if (err instanceof AuthError) {
+        if (err.status === 401) {
+          setError("Invalid email or password. Please try again.")
+        } else {
+          setError(err.message || "There was an error signing in. Please try again.")
+        }
+      } else {
+        setError("There was an error signing in. Please try again.")
+      }
     } finally {
       setLoading(false)
     }

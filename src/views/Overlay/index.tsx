@@ -3,6 +3,7 @@ import PopupWindow from "../../components/PopupWindow"
 import Tools from "./Tools"
 import Model from "./Model"
 import System from "./System"
+import Admin from "./Admin"
 import { useAtomValue } from "jotai"
 import { overlaysAtom } from "../../atoms/layerState"
 
@@ -32,6 +33,12 @@ const Overlay = () => {
             return (
               <PopupWindow key={`system-${index}`} overlay>
                 <System />
+              </PopupWindow>
+            )
+          case "Admin":
+            return (
+              <PopupWindow key={`admin-${index}`} overlay>
+                <Admin />
               </PopupWindow>
             )
           default:

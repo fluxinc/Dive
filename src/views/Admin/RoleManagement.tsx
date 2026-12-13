@@ -25,7 +25,8 @@ export default function RoleManagement() {
       const data = await listRoles()
       setRoles(data)
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to load roles")
+      console.error("Load roles error:", err)
+      setError("There was an error loading roles. Please try again.")
     } finally {
       setLoading(false)
     }
@@ -42,7 +43,8 @@ export default function RoleManagement() {
       await loadRoles()
       closeModal()
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to create role")
+      console.error("Create role error:", err)
+      setError("There was an error creating the role. Please try again.")
     }
   }
 
@@ -56,7 +58,8 @@ export default function RoleManagement() {
       await loadRoles()
       closeModal()
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to update role")
+      console.error("Update role error:", err)
+      setError("There was an error updating the role. Please try again.")
     }
   }
 
@@ -70,7 +73,8 @@ export default function RoleManagement() {
       await deleteRole(roleId)
       await loadRoles()
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to delete role")
+      console.error("Delete role error:", err)
+      setError("There was an error deleting the role. Please try again.")
     }
   }
 

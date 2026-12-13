@@ -76,12 +76,8 @@ export default function FirstUserSetup() {
       // Navigate to home
       navigate("/")
     } catch (err) {
-      setError(err instanceof Error ? err.message : "An error occurred")
-      // If token expired, redirect to login
-      if (err instanceof Error && err.message.includes("expired")) {
-        sessionStorage.removeItem("first_user_signup_token")
-        setTimeout(() => navigate("/login"), 2000)
-      }
+      console.error("First user setup error:", err)
+      setError("There was an error creating your account. Please try again.")
     } finally {
       setLoading(false)
     }
