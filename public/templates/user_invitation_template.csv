@@ -1,0 +1,4 @@
+email,account_type,roles
+john.doe@example.com,member,"Engineering,Product"
+jane.smith@example.com,document_manager,"HR,Legal"
+admin@example.com,admin,"Engineering,HR,Legal"

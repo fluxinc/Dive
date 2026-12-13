@@ -14,11 +14,13 @@
 @use "./components/Switch";
 @use "./components/CheckBox";
 @use "./components/Select";
+@use "./components/MultiSelect";
 @use "./components/DropDown";
 @use "./components/Keymap";
 @use "./pages/Welcome";
 @use "./pages/Chat";
 @use "./pages/DocumentUpload";
+@use "./pages/Admin";
 @use "./overlay/Overlay";
 @use "./overlay/Tools";
 @use "./overlay/Model";

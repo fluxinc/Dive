@@ -24,7 +24,7 @@ export default defineConfig(({ command: _ }) => {
     server: {
       host: "0.0.0.0", // Listen on all network interfaces for Docker
       port: 7777,
-      allowedHosts: ["densebreast.fluxinc.co", "localhost", "tutor.lukezeches.dev"],
+      allowedHosts: ["densebreast.fluxinc.co", "localhost", "tutor.lukezeches.dev", "support-lz"],
       proxy: {
         // Proxy all API requests to the MCP server
         "/api": {

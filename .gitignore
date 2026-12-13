@@ -51,3 +51,6 @@ host-deps/
 .config/
 
 .vscode/
+
+# Managed by the parent Gnit workspace
+/mcp-host/

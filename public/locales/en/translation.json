@@ -72,7 +72,8 @@
     "models": "Model Settings",
     "system": "System Settings",
     "status": "View Documents",
-    "upload": "Upload Documents"
+    "upload": "Upload Documents",
+    "admin": "Admin Dashboard"
   },
   "tools": {
     "title": "Tools Management(MCP)",

@@ -5,11 +5,36 @@ import Welcome from "./views/Welcome"
 import Setup from "./views/Setup"
 import DocumentStatus from "./views/DocumentStatus"
 import DocumentUpload from "./views/DocumentUpload/index"
+import Login from "./views/Login"
+import ChangePassword from "./views/ChangePassword"
+import FirstUserSetup from "./views/Auth/FirstUserSetup"
+import Admin from "./views/Admin"
+import ProtectedRoute from "./components/ProtectedRoute"
 
 export const router = createHashRouter([
   {
+    path: "/login",
+    element: <Login />
+  },
+  {
+    path: "/first-user-setup",
+    element: <FirstUserSetup />
+  },
+  {
+    path: "/change-password",
+    element: (
+      <ProtectedRoute>
+        <ChangePassword />
+      </ProtectedRoute>
+    )
+  },
+  {
     path: "/",
-    element: <Layout />,
+    element: (
+      <ProtectedRoute>
+        <Layout />
+      </ProtectedRoute>
+    ),
     children: [
       {
         index: true,
@@ -34,6 +59,10 @@ export const router = createHashRouter([
       {
         path: "documents/status",
         element: <DocumentStatus />
+      },
+      {
+        path: "admin",
+        element: <Admin />
       },
       // Navigate to the root page if the route is not found - stops 404 errors
       {
